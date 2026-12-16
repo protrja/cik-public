@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcul du reste à vivre : simulateur gratuit par mois et par jour – CiK</title>
+<meta name="description" content="Calculez votre reste à vivre en quelques secondes : par mois, par personne et par jour. Et combien vous pouvez dépenser d’ici votre prochaine paie. Gratuit, sans inscription, rien n’est envoyé.">
+<link rel="canonical" href="https://protrja.github.io/cik-public/calculatrice/">
+<link rel="icon" href="../img/icone_128.png">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="site"><a class="logo" href="../home/"><img src="../img/icone_128.png" alt="">CiK</a>
+<nav><a href="../calculatrice/">Calculatrice</a><a href="../depenser/">Combien dépenser</a><a href="../support.html">Support</a></nav></header>
+<main>
+<h1>Calcul du reste à vivre</h1>
+<p class="lead">Le reste à vivre, c’est ce qu’il reste de vos revenus une fois les charges fixes payées. Ce simulateur le calcule par mois, par personne et par jour. Les chiffres restent dans votre navigateur : rien n’est envoyé ni enregistré.</p>
+
+<section class="card calc" id="rav">
+<h2 style="margin-top:0">1. Reste à vivre du mois</h2>
+<label for="rev">Revenus nets du mois <span class="hint">(salaires, aides, pensions reçues)</span></label>
+<input id="rev" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 1 800">
+<label for="log">Loyer ou crédit immobilier</label>
+<input id="log" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 650">
+<label for="fac">Factures et abonnements <span class="hint">(énergie, internet, téléphone, assurances, abonnements)</span></label>
+<input id="fac" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 220">
+<label for="cre">Autres crédits et charges fixes <span class="hint">(crédit auto, conso, pension versée, impôts mensualisés)</span></label>
+<input id="cre" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 0">
+<label for="per">Nombre de personnes dans le foyer</label>
+<input id="per" type="number" inputmode="numeric" min="1" step="1" value="1">
+<div style="margin-top:18px">
+<p class="muted" style="margin:0">Reste à vivre du mois</p><p class="result" id="r_mois">–</p>
+<p class="muted" style="margin:10px 0 0">Par personne</p><p class="result" id="r_pers" style="font-size:1.2rem">–</p>
+<p class="muted" style="margin:10px 0 0">Par jour, pour le foyer <span class="hint">(mois de 30 jours)</span></p><p class="result" id="r_jour" style="font-size:1.2rem">–</p>
+</div>
+</section>
+
+<section class="card calc" id="flex">
+<h2 style="margin-top:0">2. Combien je peux dépenser d’ici ma prochaine paie</h2>
+<p class="muted">Le reste à vivre regarde le mois entier. Ici on part de ce qui est sur votre compte aujourd’hui.</p>
+<label for="sol">Solde de votre compte aujourd’hui</label>
+<input id="sol" type="number" inputmode="decimal" step="any" placeholder="ex. 650">
+<label for="aprl">Prélèvements encore à venir avant la paie <span class="hint">(loyer, factures, abonnements pas encore passés)</span></label>
+<input id="aprl" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 400">
+<label for="ess">Essentiels à prévoir d’ici là <span class="hint">(courses, transport, santé)</span></label>
+<input id="ess" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 75">
+<label for="jrs">Jours avant la prochaine paie</label>
+<input id="jrs" type="number" inputmode="numeric" min="1" step="1" placeholder="ex. 12">
+<div style="margin-top:18px">
+<p class="muted" style="margin:0">Vous pouvez dépenser</p><p class="result" id="f_tot">–</p>
+<p class="muted" style="margin:10px 0 0">Soit par jour</p><p class="result" id="f_jour" style="font-size:1.2rem">–</p>
+<p id="f_msg" class="muted"></p>
+</div>
+</section>
+
+<h2>Comment se calcule le reste à vivre&nbsp;?</h2>
+<p>La formule de base est simple : <strong>reste à vivre = revenus nets − charges fixes</strong>. Les charges fixes sont les dépenses qui reviennent chaque mois et que vous ne pouvez pas réduire du jour au lendemain : logement, énergie, assurances, téléphone et internet, crédits, impôts mensualisés, pension alimentaire versée.</p>
+<p>Ce qui reste sert à payer tout le reste : courses, transport, santé, vêtements, loisirs, imprévus. C’est pourquoi on le ramène souvent à un montant par personne et par jour, plus parlant qu’un total mensuel.</p>
+<h3>Le reste à vivre des banques et organismes</h3>
+<p>Les banques, la Banque de France (dossiers de surendettement), la CAF ou les bailleurs sociaux utilisent chacun leur propre méthode et leurs propres seuils : ils ne comptent pas tous les mêmes charges et ne tiennent pas compte des mêmes revenus. Ce simulateur donne un ordre de grandeur pour votre budget personnel ; il ne remplace pas le calcul d’un organisme pour un dossier.</p>
+<h3>Reste à vivre ou argent disponible aujourd’hui&nbsp;?</h3>
+<p>Un reste à vivre de 600 € sur le mois ne dit pas combien vous pouvez dépenser ce soir. Si votre loyer n’est pas encore prélevé, votre solde paraît plus élevé que ce qui est vraiment libre. Le second calcul part de votre solde du jour et retire ce qui doit encore sortir avant la prochaine paie : c’est le calcul que fait l’application <a href="../home/">CiK</a> en continu, sous le nom de Flex.</p>
+<h3>Comment augmenter son reste à vivre</h3>
+<ul>
+<li>Listez vos abonnements et résiliez ceux que vous n’utilisez plus : ce sont des charges fixes que l’on oublie.</li>
+<li>Comparez assurance, énergie et forfait téléphone une fois par an.</li>
+<li>Vérifiez vos droits aux aides (simulateur officiel sur mesdroitssociaux.gouv.fr).</li>
+<li>Faites coïncider les dates de prélèvement avec votre date de paie pour éviter les débuts de mois à découvert.</li>
+</ul>
+
+<div class="card">
+<p style="margin-top:0"><strong>Faire ce calcul tous les jours sans y penser</strong></p>
+<p>CiK est une application iPhone qui garde ce calcul à jour : vous indiquez votre solde, vos factures avec leur date et vos essentiels, et elle affiche ce que vous pouvez dépenser. Sans connexion bancaire.</p>
+<p style="margin-bottom:0"><a class="btn" href="https://apps.apple.com/fr/app/id6808944027">Voir CiK sur l’App Store</a></p>
+</div>
+</main>
+<footer class="site"><a href="../home/">Accueil</a> · <a href="../privacy.html">Confidentialité</a> · <a href="../support.html">Support</a> · <a href="../press.html">Presse</a></footer>
+<script>
+const v=id=>{const x=parseFloat(document.getElementById(id).value.replace?document.getElementById(id).value.replace(',','.'):document.getElementById(id).value);return isNaN(x)?0:x};
+const f=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:2});
+const set=(id,t)=>document.getElementById(id).textContent=t;
+function rav(){
+  if(!document.getElementById('rev').value){['r_mois','r_pers','r_jour'].forEach(i=>set(i,'–'));return}
+  const r=v('rev')-v('log')-v('fac')-v('cre');const p=Math.max(1,Math.round(v('per'))||1);
+  set('r_mois',f(r));set('r_pers',f(r/p));set('r_jour',f(r/30));
+}
+function flex(){
+  if(!document.getElementById('sol').value){['f_tot','f_jour'].forEach(i=>set(i,'–'));set('f_msg','');return}
+  const t=v('sol')-v('aprl')-v('ess');const j=Math.max(1,Math.round(v('jrs'))||1);
+  set('f_tot',f(t));set('f_jour',document.getElementById('jrs').value?f(t/j):'–');
+  set('f_msg',t<0?'Votre solde ne couvre pas tout ce qui doit encore sortir : il manque '+f(-t)+' avant la paie.':'');
+}
+document.querySelectorAll('#rav input').forEach(i=>i.addEventListener('input',rav));
+document.querySelectorAll('#flex input').forEach(i=>i.addEventListener('input',flex));
+</script>
+</body>
+</html>
