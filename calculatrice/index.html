@@ -18,15 +18,15 @@
 <section class="card calc" id="rav">
 <h2 style="margin-top:0">1. Reste à vivre du mois</h2>
 <label for="rev">Revenus nets du mois <span class="hint">(salaires, aides, pensions reçues)</span></label>
-<input id="rev" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 1 800">
+<input id="rev" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 1 800">
 <label for="log">Loyer ou crédit immobilier</label>
-<input id="log" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 650">
+<input id="log" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 650">
 <label for="fac">Factures et abonnements <span class="hint">(énergie, internet, téléphone, assurances, abonnements)</span></label>
-<input id="fac" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 220">
+<input id="fac" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 220">
 <label for="cre">Autres crédits et charges fixes <span class="hint">(crédit auto, conso, pension versée, impôts mensualisés)</span></label>
-<input id="cre" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 0">
+<input id="cre" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 0">
 <label for="per">Nombre de personnes dans le foyer</label>
-<input id="per" type="number" inputmode="numeric" min="1" step="1" value="1">
+<input id="per" type="text" inputmode="numeric" autocomplete="off" value="1">
 <div style="margin-top:18px">
 <p class="muted" style="margin:0">Reste à vivre du mois</p><p class="result" id="r_mois">–</p>
 <p class="muted" style="margin:10px 0 0">Par personne</p><p class="result" id="r_pers" style="font-size:1.2rem">–</p>
@@ -38,13 +38,13 @@
 <h2 style="margin-top:0">2. Combien je peux dépenser d’ici ma prochaine paie</h2>
 <p class="muted">Le reste à vivre regarde le mois entier. Ici on part de ce qui est sur votre compte aujourd’hui.</p>
 <label for="sol">Solde de votre compte aujourd’hui</label>
-<input id="sol" type="number" inputmode="decimal" step="any" placeholder="ex. 650">
+<input id="sol" type="text" autocomplete="off" placeholder="ex. 650">
 <label for="aprl">Prélèvements encore à venir avant la paie <span class="hint">(loyer, factures, abonnements pas encore passés)</span></label>
-<input id="aprl" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 400">
+<input id="aprl" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 400">
 <label for="ess">Essentiels à prévoir d’ici là <span class="hint">(courses, transport, santé)</span></label>
-<input id="ess" type="number" inputmode="decimal" min="0" step="any" placeholder="ex. 75">
+<input id="ess" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 75">
 <label for="jrs">Jours avant la prochaine paie</label>
-<input id="jrs" type="number" inputmode="numeric" min="1" step="1" placeholder="ex. 12">
+<input id="jrs" type="text" inputmode="numeric" autocomplete="off" placeholder="ex. 12">
 <div style="margin-top:18px">
 <p class="muted" style="margin:0">Vous pouvez dépenser</p><p class="result" id="f_tot">–</p>
 <p class="muted" style="margin:10px 0 0">Soit par jour</p><p class="result" id="f_jour" style="font-size:1.2rem">–</p>
@@ -75,7 +75,7 @@
 </main>
 <footer class="site"><a href="../home/">Accueil</a> · <a href="../privacy.html">Confidentialité</a> · <a href="../support.html">Support</a> · <a href="../press.html">Presse</a></footer>
 <script>
-const v=id=>{const x=parseFloat(document.getElementById(id).value.replace?document.getElementById(id).value.replace(',','.'):document.getElementById(id).value);return isNaN(x)?0:x};
+const v=id=>{const x=parseFloat(String(document.getElementById(id).value).replace(/[\s\u00a0€]/g,'').replace(',','.'));return isNaN(x)?0:x};
 const f=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:2});
 const set=(id,t)=>document.getElementById(id).textContent=t;
 function rav(){
